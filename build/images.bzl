@@ -15,25 +15,19 @@
 load("@io_bazel_rules_docker//container:container.bzl", "container_pull")
 
 def define_base_images():
-    # Use 'static' distroless image for all builds by default.
-    # To get the latest-amd64 digest for gcr.io/distroless/static, assuming
-    # that $GOPATH/bin is in your $PATH, run:
-    # go get github.com/genuinetools/reg && reg digest gcr.io/distroless/static:latest-amd64
+    # Use TencentOS minimal image as base image for all builds
     container_pull(
         name = "static_base",
-        registry = "gcr.io",
-        repository = "distroless/static",
-        digest = "sha256:ef0dddb6c0595a9f4414922fe3f0f7d9ce067e1eb852961720135e60586febba"
+        registry = "docker-bkrepo.cwoa.net",
+        repository = "h536b8/canway_d/tencentos/tencentos4-minimal",
+        tag = "4.4-v20250922",
     )
-    # Use 'dynamic' distroless image for modified cert-manager deployments that
+    # Use TencentOS minimal image for modified cert-manager deployments that
     # are dynamically linked. (This is not the default and you probably don't
     # need this.)
-    # To get the latest-amd64 digest for gcr.io/distroless/base,
-    # assuming that $GOPATH/bin is in your $PATH, run:
-    # go get github.com/genuinetools/reg && reg digest gcr.io/distroless/base:latest-amd64
     container_pull(
         name = "dynamic_base",
-        registry = "gcr.io",
-        repository = "distroless/base",
-        digest = "sha256:1d40fb1b82f00135635dd5864ec91a70dff306a1c81cb6761c0982144cd5351f"
+        registry = "docker-bkrepo.cwoa.net",
+        repository = "h536b8/canway_d/tencentos/tencentos4-minimal",
+        tag = "4.4-v20250922",
     )
