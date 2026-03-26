@@ -18,16 +18,16 @@ def define_base_images():
     # Use TencentOS minimal image as base image for all builds
     container_pull(
         name = "static_base",
-        registry = "docker-bkrepo.cwoa.net",
-        repository = "h536b8/canway_d/tencentos/tencentos4-minimal",
-        tag = "4.4-v20250922",
+        registry = "index.docker.io",
+        repository = "tencentos/tencentos4-minimal",
+        tag = "4.4-v20250805",
     )
     # Use TencentOS minimal image for modified cert-manager deployments that
     # are dynamically linked. (This is not the default and you probably don't
     # need this.)
     container_pull(
         name = "dynamic_base",
-        registry = "docker-bkrepo.cwoa.net",
-        repository = "h536b8/canway_d/tencentos/tencentos4-minimal",
-        tag = "4.4-v20250922",
+        registry = "index.docker.io",
+        repository = "tencentos/tencentos4-minimal",
+        tag = "4.4-v20250805",
     )
